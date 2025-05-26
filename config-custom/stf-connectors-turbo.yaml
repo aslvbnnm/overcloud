@@ -1,0 +1,44 @@
+resource_registry:
+  OS::TripleO::Services::Collectd: /usr/share/openstack-tripleo-heat-templates/deployment/metrics/collectd-container-puppet.yaml
+parameter_defaults:
+  ExtraConfig:
+    qdr::router_id: "%{::hostname}.cloud1"
+  MetricsQdrConnectors:
+    - host: default-interconnect-5671-service-telemetry.apps.turbo-test.turbo.lab.test
+      port: 443
+      role: edge
+      verifyHostname: false
+      sslProfile: sslProfile
+      saslUsername: guest@default-interconnect
+      saslPassword: fhLEv4ysuRMwqRr9ZnwBO2ruxkynWkrn
+  MetricsQdrSSLProfiles:
+    - name: sslProfile
+      caCertFileContent: |
+        -----BEGIN CERTIFICATE-----
+        MIIDUjCCAjqgAwIBAgIQY8hxdhTvHDnpGDauQ+YEMzANBgkqhkiG9w0BAQsFADBD
+        MUEwPwYDVQQDEzhkZWZhdWx0LWludGVyY29ubmVjdC5zZXJ2aWNlLXRlbGVtZXRy
+        eS5zdmMuY2x1c3Rlci5sb2NhbDAeFw0yNTA1MjYwODQwMDJaFw0zMzA1MjQwODQw
+        MDJaMEMxQTA/BgNVBAMTOGRlZmF1bHQtaW50ZXJjb25uZWN0LnNlcnZpY2UtdGVs
+        ZW1ldHJ5LnN2Yy5jbHVzdGVyLmxvY2FsMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+        MIIBCgKCAQEA0sa/hKk2g1IA/Vt+jt5GsMQE6qKpCIcjMrK7Hw0KzjRyNGGtI+Du
+        Pl2He5wwUline6YOhPrpWPmP1RmFUtGgeWGZvFyPnlXkhh0s4HimUN6jx2OLJza8
+        TOvQzUCSNZ3szy6pWXX0o+4t67rUGKsP20QfQoaNj6Wt1Ovn0MR9eON4ydcAeWiE
+        YpSfXaH29TjLmSBVLN5EOpnEZ1PM9grWaFoKwEmKYVX5tsJPZ+tldON3dSn3RsmO
+        VwckCBAoxuyfmF3aXMDUyTMhCBimiG4KMOvC+LUXlNFQY/0tReiyF6zb6Naa3tjq
+        YUesqakBOZdWUBDBCjG3qm7V6f+i8OYWwwIDAQABo0IwQDAOBgNVHQ8BAf8EBAMC
+        AqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQU5UybAa9HHce8914t8NIEJL6T
+        nuwwDQYJKoZIhvcNAQELBQADggEBAMU8tlj0xhNW4khpri8TwO2JLoLi/37g1XqL
+        L1yldIn0ZlAfb6iZR0g/h43896jUsuCMu//gEm6+MvSTT3p2jskLqwfHssZRZ6lF
+        5Q79Qki51MFRRoVGdfXTx7Q5jPpItjp7VzreewQI1eJlsO/xNe1YFukAZcAdaIiy
+        QFQmpq1nOu47WRC6wwhds6V0myBFX/e3SENMAIMBqTNxQIaPpdSwoJZ3JNVBGGSU
+        ZIippMYVlsIA25fEhuMTsuq9W4QQgH6ZNY+1nxB66tw4nt9Ant6fsDv77y/z0gFi
+        FDw1KnUwlzTSZ0ZNgWT9eWg1FBfiXnji2LOm2iv6mkDsmKHhwys=
+        -----END CERTIFICATE-----
+  CeilometerQdrMetricsConfig:
+    driver: amqp
+    topic: cloud1-metering
+  CollectdAmqpInstances:
+    cloud1-telemetry:
+        format: JSON
+        presettle: false
+  CollectdSensubilityResultsChannel: sensubility/cloud1-telemetry

@@ -1,0 +1,59 @@
+- block:
+  - name: create ovn mac address for Controller role nodes
+    tripleo_ovn_mac_addresses:
+      ovn_bridge_mappings:
+      - datacentre:br-osp
+      ovn_static_bridge_mac_mappings:
+        computehci-0:
+          datacentre: fa:16:3a:cb:e8:43
+        computehci-1:
+          datacentre: fa:16:3a:23:32:01
+        controller-0:
+          datacentre: fa:16:3a:81:92:c0
+        controller-1:
+          datacentre: fa:16:3a:85:81:00
+        controller-2:
+          datacentre: fa:16:3a:71:7b:6d
+      playbook_dir: '{{ playbook_dir }}'
+      role_name: Controller
+      server_resource_names: '{{ groups["Controller"] }}'
+      stack_name: overcloud
+  name: ovn_controller_external_deploy_init
+  when:
+  - step|int == 0
+- block:
+  - name: create redis virtual ip
+    tripleo_service_vip:
+      fixed_ips:
+      - ip_address: 172.16.2.13
+        use_neutron: false
+      network: internal_api
+      playbook_dir: '{{ playbook_dir }}'
+      service_name: redis
+      stack_name: overcloud
+  name: redis_external_deploy_init
+  when:
+  - step|int == 0
+- block:
+  - name: create ovn mac address for ComputeHCI role nodes
+    tripleo_ovn_mac_addresses:
+      ovn_bridge_mappings:
+      - datacentre:br-osp
+      ovn_static_bridge_mac_mappings:
+        computehci-0:
+          datacentre: fa:16:3a:cb:e8:43
+        computehci-1:
+          datacentre: fa:16:3a:23:32:01
+        controller-0:
+          datacentre: fa:16:3a:81:92:c0
+        controller-1:
+          datacentre: fa:16:3a:85:81:00
+        controller-2:
+          datacentre: fa:16:3a:71:7b:6d
+      playbook_dir: '{{ playbook_dir }}'
+      role_name: ComputeHCI
+      server_resource_names: '{{ groups["ComputeHCI"] }}'
+      stack_name: overcloud
+  name: ovn_controller_external_deploy_init
+  when:
+  - step|int == 0
