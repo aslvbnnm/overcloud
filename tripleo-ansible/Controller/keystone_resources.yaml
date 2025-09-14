@@ -1,0 +1,105 @@
+cinder:
+  users:
+    cinder:
+      password: gvdsr2c6ch79pp8rxn2jvkns7
+      roles:
+      - admin
+      - service
+cinderv3:
+  endpoints:
+    admin: http://172.16.2.10:8776/v3/%(tenant_id)s
+    internal: http://172.16.2.10:8776/v3/%(tenant_id)s
+    public: http://192.168.131.60:8776/v3/%(tenant_id)s
+  region: regionOne
+  service: volumev3
+  users:
+    cinderv3:
+      password: gvdsr2c6ch79pp8rxn2jvkns7
+      roles:
+      - admin
+      - service
+glance:
+  endpoints:
+    admin: http://172.16.2.10:9293
+    internal: http://172.16.2.10:9293
+    public: http://192.168.131.60:9292
+  region: regionOne
+  service: image
+  users:
+    glance:
+      password: 6bz2s49c86qs7lvpd7wgvt6lf
+heat:
+  domains:
+  - heat_stack
+  endpoints:
+    admin: http://172.16.2.10:8004/v1/%(tenant_id)s
+    internal: http://172.16.2.10:8004/v1/%(tenant_id)s
+    public: http://192.168.131.60:8004/v1/%(tenant_id)s
+  region: regionOne
+  roles:
+  - heat_stack_user
+  service: orchestration
+  users:
+    heat:
+      password: 8qpqlkjfmqz8kqhlkbckpgtc2
+    heat_stack_domain_admin:
+      domain: heat_stack
+      password: z45tk7pt5762d6vk2rnr555nm
+      roles:
+      - admin
+heat-cfn:
+  endpoints:
+    admin: http://172.16.2.10:8000/v1
+    internal: http://172.16.2.10:8000/v1
+    public: http://192.168.131.60:8000/v1
+  region: regionOne
+  service: cloudformation
+  users:
+    heat-cfn:
+      password: 8qpqlkjfmqz8kqhlkbckpgtc2
+neutron:
+  endpoints:
+    admin: http://172.16.2.10:9696
+    internal: http://172.16.2.10:9696
+    public: http://192.168.131.60:9696
+  region: regionOne
+  service: network
+  users:
+    neutron:
+      password: 8tq2pzfskgw4rnbd52t5928xg
+nova:
+  endpoints:
+    admin: http://172.16.2.10:8774/v2.1
+    internal: http://172.16.2.10:8774/v2.1
+    public: http://192.168.131.60:8774/v2.1
+  region: regionOne
+  service: compute
+  users:
+    nova:
+      password: 7ktmqxgnmgqdzd62fsk5xgxg5
+      roles:
+      - admin
+      - service
+placement:
+  endpoints:
+    admin: http://172.16.2.10:8778/placement
+    internal: http://172.16.2.10:8778/placement
+    public: http://192.168.131.60:8778/placement
+  region: regionOne
+  service: placement
+  users:
+    placement:
+      password: llppfwlp69q6d76vvszvvtnkq
+swift:
+  endpoints:
+    admin: http://172.16.4.10:8080
+    internal: http://172.16.4.10:8080/v1/AUTH_%(tenant_id)s
+    public: http://192.168.131.60:8080/v1/AUTH_%(tenant_id)s
+  region: regionOne
+  roles:
+  - swiftoperator
+  - ResellerAdmin
+  service: object-store
+  users:
+    swift:
+      password: r2kjphkd89lp6rpzb988vb9k5
