@@ -1,0 +1,50 @@
+resource_registry:
+  OS::TripleO::Services::Collectd: /usr/share/openstack-tripleo-heat-templates/deployment/metrics/collectd-container-puppet.yaml
+
+parameter_defaults:
+    ExtraConfig:
+        qdr::router_id: "%{::hostname}.cloud1"
+
+    MetricsQdrConnectors:
+        - host: default-interconnect-5671-service-telemetry.apps.turbo-test.turbo.lab.test
+          port: 443
+          role: edge
+          verifyHostname: false
+          sslProfile: sslProfile
+          saslUsername: guest@default-interconnect
+          saslPassword: 59HUMjsGf2qgkuGIRPPVaaLrJFgfvvmd
+
+    MetricsQdrSSLProfiles:
+        - name: sslProfile
+          caCertFileContent: |
+            -----BEGIN CERTIFICATE-----
+            MIIDUjCCAjqgAwIBAgIQfhDsy2xI3oy/PmW9EsSkMjANBgkqhkiG9w0BAQsFADBD
+            MUEwPwYDVQQDEzhkZWZhdWx0LWludGVyY29ubmVjdC5zZXJ2aWNlLXRlbGVtZXRy
+            eS5zdmMuY2x1c3Rlci5sb2NhbDAeFw0yNTA5MTYxNzQyMTNaFw0zMzA5MTQxNzQy
+            MTNaMEMxQTA/BgNVBAMTOGRlZmF1bHQtaW50ZXJjb25uZWN0LnNlcnZpY2UtdGVs
+            ZW1ldHJ5LnN2Yy5jbHVzdGVyLmxvY2FsMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+            MIIBCgKCAQEAwaN5eSeve0N1pbH+DtGswQMbS14Euhx9GqEUTTE0wLYSW98fdJsl
+            05nhgp7LlEkqSeyUeAdXP1XbhOCJCO1zemPpjVBG/2i2YzaDSjg9yV9ZmltPW+M4
+            KhHvc3+/EcTVD0P27XR4nLhdNU4xsgu223/E2YWAJx7GN5BETP+DmdQ3/hUnzdGl
+            X2cEEwAQaBxF9k1Y+/s4zmykmcwUU479c7/h+QRZop3TpO3E90dfQ0psgkT1libx
+            /IjWRTkGKw0RxNj6DyHWHHAbjXTtP20alaVaqONn94PtDm769RQPpoc/ELHceB7C
+            vm71KXLV2U0flgztmv+oZqbPjv46psVK8wIDAQABo0IwQDAOBgNVHQ8BAf8EBAMC
+            AqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUqAiYgI3syZT55BMYCMwTd/Qs
+            MS0wDQYJKoZIhvcNAQELBQADggEBAMDdT//5hFGRMgIroNDNyQzv3mZ7vIgep64n
+            Xr3fXWxDesq3xR2aJgNwj8No4Xsdut+DlM8s9dvcnl4wlAZny0kjSntW4FSGqGyr
+            ur613H/Jn1eV2cMQ7dHJdyVhYzeozFAXDoAtGLKrAbTG5TEMOuB8rvGe/7aic7i8
+            lzj6zt5+8sgThqpFnGGeg9HmPjtd3ux6RfH46Po9KWzaQpiOFvTqeOnoPiOOPhJd
+            yxH6YcsedSu7QGdvor9fr+CDl+8U2XS+q9oJIVm0s2ImTPfbzHAL4VzkJ+/212z2
+            hkvvuBKw75X4soA3zmxs7npWvfssdPrwBovYk03pfD7evBFWnpg=
+            -----END CERTIFICATE-----
+ 
+    CeilometerQdrMetricsConfig:
+        driver: amqp
+        topic: cloud1-metering
+
+    CollectdAmqpInstances:
+        cloud1-telemetry:
+            format: JSON
+            presettle: false
+
+    CollectdSensubilityResultsChannel: sensubility/cloud1-telemetry

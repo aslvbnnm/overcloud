@@ -1,0 +1,6 @@
+- overcloud-ceilometer-agent-compute
+- overcloud-ceilometer-agent-ipmi
+- overcloud-qdr
+- overcloud-nova-compute
+- overcloud-nova-libvirt
+- overcloud-ovn-metadata
