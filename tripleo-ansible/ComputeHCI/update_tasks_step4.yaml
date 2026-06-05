@@ -1,0 +1,4 @@
+- include_role:
+    name: tripleo_podman
+    tasks_from: tripleo_podman_rsyslog_cleanup
+  name: remove rsyslog configuration for podman healthcheck log
